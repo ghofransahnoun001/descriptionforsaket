@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>SAKET – Pourquoi n’ont-ils pas acheté ?</title>
+    <meta name="claude:search"
+        content="Site de présentation de SAKET, une idée d’application qui recueille de façon anonyme les raisons d’hésitation des clients des petites boutiques en ligne tunisiennes. On y essaie une démo interactive : un questionnaire client et un tableau de bord avec recommandations. Style magazine rose, chocolat et bleu pervenche. Projet d’étudiante en marketing digital et IA (multi-agents + RAG).">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Serif+Display:ital@0;1&family=Mrs+Saint+Delafield&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <section class="hero">
+        <div class="big b" aria-hidden="true">saket</div>
+        <h1 class="s">pourquoi n’ont-ils pas acheté ?</h1>
+        <p>SAKET recueille, de façon anonyme, les raisons d’hésitation des clients des petites boutiques en ligne
+            tunisiennes, puis dit au responsable quoi améliorer.</p>
+        <a class="cta" href="#demo">Essayer la démo</a>
+        <div class="scene" aria-hidden="true">
+            <svg viewBox="0 0 300 220">
+                <path d="M20 30h40l32 118h150l26-86H72" fill="none" stroke="#3B1F14" stroke-width="10"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="104" y="86" width="44" height="54" rx="6" fill="#F4C2D0" stroke="#3B1F14" stroke-width="5" />
+                <rect x="156" y="70" width="44" height="70" rx="6" fill="#CADBFF" stroke="#3B1F14" stroke-width="5" />
+                <rect x="206" y="96" width="36" height="44" rx="6" fill="#E8557E" stroke="#3B1F14" stroke-width="5" />
+                <circle cx="116" cy="182" r="14" fill="#3B1F14" />
+                <circle cx="214" cy="182" r="14" fill="#3B1F14" />
+            </svg>
+            <span class="chip" style="left:0;top:4%">trop cher ?</span><span class="chip" style="right:0;top:0">quelle
+                taille ?</span><span class="chip" style="left:6%;bottom:0">vraie qualité ?</span><span class="chip"
+                style="right:2%;bottom:14%">livraison ?</span>
+        </div>
+    </section>
+    <div class="mq d" aria-hidden="true">
+        <div>Les clics disent ce qui se passe &nbsp;✦&nbsp; SAKET dit pourquoi &nbsp;✦&nbsp; Les clics disent ce qui se
+            passe &nbsp;✦&nbsp; SAKET dit pourquoi &nbsp;✦&nbsp; Les clics disent ce qui se passe &nbsp;✦&nbsp; SAKET
+            dit pourquoi &nbsp;✦&nbsp; Les clics disent ce qui se passe &nbsp;✦&nbsp; SAKET dit pourquoi &nbsp;✦&nbsp;
+        </div>
+    </div>
+
+    <section class="prob">
+        <div class="wrap">
+            <h2 class="d">Les boutiques voient les clics, <i>pas les doutes.</i></h2>
+            <div class="fun">
+                <div style="width:100%">1 000 visiteurs sur la boutique</div>
+                <div style="width:62%">620 regardent un produit</div>
+                <div style="width:28%">280 ajoutent au panier</div>
+                <div style="width:8%">80</div>
+                <div class="q d">… et les autres ? Pourquoi sont-ils partis ?</div>
+            </div>
+            <p class="note">Chiffres d’exemple. Cible : les petites boutiques en ligne tunisiennes (sites e-commerce et
+                boutiques Instagram), sans outils d’analyse avancés.</p>
+        </div>
+    </section>
+
+    <section class="demo" id="demo">
+        <div class="wrap">
+            <h2 class="d">Essayez SAKET en direct.</h2>
+            <p class="s">Vous êtes le client, puis le responsable.</p>
+            <p style="max-width:560px;font-size:14px;margin-top:8px">Choisissez une raison dans le téléphone de gauche.
+                Regardez les agents travailler, puis le tableau de bord se mettre à jour. Les tendances n’apparaissent
+                qu’avec assez de réponses.</p>
+            <div class="phones">
+                <div class="ph">
+                    <header class="b">SAKET</header>
+                    <div>
+                        <h3 class="d">Avant de partir…</h3>
+                        <p style="font-size:12px">Qu’est-ce qui vous fait hésiter ?</p>
+                        <div id="opts" style="margin-top:10px"></div>
+                        <span class="tag">Réponse 100 % anonyme</span>
+                        <p style="font-size:11px;margin-top:6px">Aucune donnée personnelle collectée.</p>
+                    </div>
+                    <div class="thx" id="thx">✓<span>Merci ! Votre réponse anonyme est envoyée.</span></div>
+                </div>
+                <div class="ph">
+                    <header class="b">Tableau de bord</header>
+                    <div>
+                        <h3 class="d">Raisons d’hésitation</h3>
+                        <p style="font-size:12px" id="cnt"></p>
+                        <div id="bars" style="margin-top:8px"></div>
+                        <div id="ins"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="fl" id="fl">
+                <div class="nd">Réponse client</div>
+                <div class="nd">Agent 1 · analyse</div>
+                <div class="nd">Agent 2 · tendances</div>
+                <div class="nd">Agent 3 · conseils</div>
+                <div class="nd g">Validation humaine</div>
+            </div>
+            <div class="rag">RAG : catalogue · prix · FAQ de la boutique</div>
+            <div class="tools"><button class="btn" id="sim">+10 clients simulés</button> <button class="btn"
+                    id="rst">Recommencer</button></div>
+        </div>
+    </section>
+
+    <section class="feat">
+        <div class="wrap">
+            <h2 class="d">Trois choses, bien faites.</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3 class="d">Recueillir</h3>
+                    <p>Un questionnaire anonyme, en un clic : prix, qualité, taille, informations manquantes.</p>
+                </div>
+                <div class="card">
+                    <h3 class="d">Analyser</h3>
+                    <p>Les agents repèrent les hésitations les plus fréquentes dans les réponses.</p>
+                </div>
+                <div class="card">
+                    <h3 class="d">Conseiller</h3>
+                    <p>Des actions concrètes : photos détaillées, vidéos réelles, avis clients visibles.</p>
+                </div>
+            </div>
+            <p style="max-width:640px;margin-top:44px;font-size:14px"><b>Pourquoi multi-agents + RAG ?</b> Les trois
+                missions sont différentes et demandent des connaissances précises. Le RAG donne aux agents le catalogue,
+                les prix et la FAQ de la boutique, pour des conseils adaptés à chaque boutique.</p>
+        </div>
+    </section>
+
+    <section class="eth">
+        <div class="wrap">
+            <h2 class="d">Utile, mais jamais indiscret.</h2>
+            <div class="st">
+                <div>
+                    <h3 class="d">Anonymat</h3>
+                    <p>Pas de compte, pas de nom. Le moins de données possible, et le consentement du client.</p>
+                </div>
+                <div>
+                    <h3 class="d">Seuil de fiabilité</h3>
+                    <p>Trop peu de réponses ? SAKET ne montre aucune tendance. Il n’affiche que ce qui est confirmé.</p>
+                </div>
+                <div>
+                    <h3 class="d">Dernier mot humain</h3>
+                    <p>Le responsable de la boutique valide chaque recommandation avant toute action.</p>
+                </div>
+            </div>
+            <div class="story">
+                <p class="s">Une histoire de boutique</p>
+                <ol>
+                    <li>Une boutique Instagram voit des clients quitter sa page sans acheter.</li>
+                    <li>SAKET recueille leurs raisons anonymes : le manque d’informations sur la qualité revient
+                        souvent.</li>
+                    <li>Il recommande des photos détaillées, des vidéos réelles et des avis clients.</li>
+                    <li>Le responsable valide les propositions.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p class="s">SAKET</p>
+        <p>Idéation et IA en Marketing Digital – ESSECT – 2e année – 2026 – Zyna</p>
+    </footer>
+
+    <script>
+        const R = { prix: "Le prix", qual: "La qualité", taille: "La taille", infos: "Manque d’infos", liv: "La livraison" };
+        const REC = {
+            prix: ["Proposer une offre de bienvenue ou le paiement en plusieurs fois", "Mieux montrer le rapport qualité-prix"],
+            qual: ["Ajouter des photos détaillées du produit", "Publier des vidéos réelles", "Afficher les avis clients"],
+            taille: ["Ajouter un guide des tailles", "Montrer le produit porté, sur plusieurs morphologies"],
+            infos: ["Compléter les fiches produit", "Répondre aux questions fréquentes dans la FAQ"],
+            liv: ["Afficher délais et frais dès la fiche produit", "Offrir la livraison au-delà d’un montant"]
+        };
+        const T = 8, SEED = { prix: 1, qual: 2, taille: 1, infos: 1, liv: 0 };
+        let C, N, ok, busy;
+        const $ = id => document.getElementById(id);
+        function reset() { C = { ...SEED }; N = 5; ok = false; render() }
+        function render() {
+            $("cnt").textContent = N + " réponses anonymes";
+            const k = Object.keys(R).sort((a, b) => C[b] - C[a]);
+            $("bars").innerHTML = k.map((x, i) => { const p = Math.round(C[x] / N * 100); return `<div class="row ${N >= T && i == 0 ? "top" : ""}">${R[x]} · ${p} %<div class="bar"><i style="width:${p}%"></i></div></div>` }).join("");
+            if (N < T) { $("ins").innerHTML = `<div class="lock">Pas assez de réponses pour afficher une tendance fiable (${N}/${T}).<b><i style="width:${N / T * 100}%"></i></b></div>`; return }
+            $("ins").innerHTML = `<div class="rec"><b>Tendance confirmée : ${R[k[0]]}</b><ul>${REC[k[0]].map(r => `<li>${r}</li>`).join("")}</ul></div><button class="val ${ok ? "ok" : ""}" id="v">${ok ? "Validé par le responsable ✓" : "Valider les recommandations"}</button>`;
+            $("v").onclick = () => { ok = true; render(); light(4) }
+        }
+        function light(n) { document.querySelectorAll(".nd").forEach((e, i) => e.classList.toggle("on", i <= n)) }
+        function flow() { light(-1);[0, 1, 2, 3].forEach(i => setTimeout(() => light(i), 250 + i * 450)) }
+        function send(x, quiet) { C[x]++; N++; ok = false; render(); if (quiet) return; flow(); $("thx").classList.add("on"); setTimeout(() => $("thx").classList.remove("on"), 1400) }
+        $("opts").innerHTML = Object.keys(R).map(x => `<button class="opt" data-k="${x}">${R[x]}</button>`).join("");
+        $("opts").onclick = e => { const k = e.target.dataset.k; if (k) send(k) };
+        $("sim").onclick = () => { const w = ["qual", "qual", "qual", "prix", "taille", "infos", "qual", "liv", "qual", "prix"]; w.forEach(x => send(x, 1)); flow() };
+        $("rst").onclick = () => { reset(); light(-1) };
+        reset();
+    </script>
+</body>
+
+</html>
